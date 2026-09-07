@@ -256,47 +256,50 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ### Item 05: Clear DDF and CSP Data Script Feature / Schedule
 
-*   **Policy Name:** Clear DDF and CSP Data Script Feature / Schedule
-*   **Target State:** `Enabled`
-*   **Registry Hive:** N/A (Task Scheduler Operational Store)
-*   **Configuration Values:** 
-    *   `TaskName` = `DDFAndCSPCacheCleanup`
-*   **Technical Function:** Deploys a routine PowerShell task via Task Scheduler to weekly purge diagnostic data framework (DDF) caches and Configuration Service Provider (CSP) transactional logs.
-*   **Beneficial use case:** Reduces local data footprint and sanitizes structural operational artifacts left behind by system policies.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Minimal scheduled disk I/O during execution windows.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Minimal scheduled disk I/O during execution windows.  
+
+* **Policy Name:** Clear DDF and CSP Data Script Feature / Schedule  
+  **Target State:** `Enabled`  
+  **Registry Hive:** N/A (Task Scheduler Operational Store)  
+  **Configuration Values:** `TaskName` = `DDFAndCSPCacheCleanup`  
+  **Technical Function:** Deploys a routine PowerShell task via Task Scheduler to weekly purge diagnostic data framework (DDF) caches and Configuration Service Provider (CSP) transactional logs.  
+  **Beneficial use case:** Reduces local data footprint and sanitizes structural operational artifacts left behind by system policies.  
+  **NOC/Performance Warnings:** Minimal scheduled disk I/O during execution windows.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Register weekly DDF and CSP cache cleanup task
-    $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -Command "Get-ChildItem -Path ''C:\ProgramData\Microsoft\DiagnosticLogCSP\Variables'' -Recurse -Force | Remove-Item -Force -Recurse"'
+    $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -Command "Get-ChildItem -Path     ''C:\ProgramData\Microsoft\DiagnosticLogCSP\Variables'' -Recurse -Force | Remove-Item -Force -Recurse"'
     $Trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 3:00AM
-    Register-ScheduledTask -TaskName 'DDFAndCSPCacheCleanup' -Action $Action -Trigger$Trigger -User "NT AUTHORITY\SYSTEM" -RunLevel Highest -Force | Out-Null
+    Register-ScheduledTask -TaskName 'DDFAndCSPCacheCleanup' -Action $Action -Trigger$Trigger -User "NT AUTHORITY\SYSTEM" -RunLevel     Highest -Force | Out-Null
     ```
+
 
 ---
 
 ### Item 06: CBOM Post-Quantum Awareness Feature
 
-*   **Policy Name:** CBOM Post-Quantum Awareness Feature
-*   **Target State:** `Disabled` (Option Only)
-*   **Registry Hive:** N/A (Auditing Script Utility)
-*   **Configuration Values:** 
-    *   `AuditMode` = `0`
-*   **Technical Function:** Cryptography Bill of Materials (CBOM) scanning or audit alerting when cryptographic functions expose vulnerable pre-quantum algorithms.
-*   **Beneficial use case:** Provides forward-looking asset inventory transparency regarding cryptographic health.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** CPU utilization overhead if executed as a real-time monitor.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — CPU utilization overhead if executed as a real-time monitor.  
+
+* **Policy Name:** CBOM Post-Quantum Awareness Feature  
+  **Target State:** `Disabled` (Option Only)  
+  **Registry Hive:** N/A (Auditing Script Utility)  
+  **Configuration Values:** `AuditMode` = `0`  
+  **Technical Function:** Cryptography Bill of Materials (CBOM) scanning or audit alerting when cryptographic functions expose vulnerable pre-quantum algorithms.  
+  **Beneficial use case:** Provides forward-looking asset inventory transparency regarding cryptographic health.  
+  **NOC/Performance Warnings:** CPU utilization overhead if executed as a real-time monitor.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # CBOM Pre-Quantum Certificate Audit Script (Option Only)
     Get-ChildItem -Path Cert:\LocalMachine\My, Cert:\LocalMachine\Root | Where-Object { 
-        $_.SignatureAlgorithm.FriendlyName -match 'MD5|SHA1|RSA 1024' 
+    $_.SignatureAlgorithm.FriendlyName -match 'MD5|SHA1|RSA 1024' 
     } | Select-Object Subject, Issuer, Thumbprint
     ```
 
@@ -304,19 +307,19 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ### Item 07: Explorer Configurations, Privacy Controls, and Lock Screen Timers
 
-*   **Policy Name:** Explorer Configurations, Privacy Controls, and Lock Screen Timers
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\System`
-*   **Configuration Values:** 
-    *   `DisableLockScreenAppNotifications` = `1`
-    *   `AllowClipboardHistory` = `0`
-*   **Technical Function:** Configures user preferences to suppress lock screen notifications, disable clipboard history, and enforce security controls.
-*   **Beneficial use case:** Maximizes data privacy and ensures clean lock compliance without manual friction.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None.  
+
+* **Policy Name:** Explorer Configurations, Privacy Controls, and Lock Screen Timers  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\System`  
+  **Configuration Values:** `DisableLockScreenAppNotifications` = `1`, `AllowClipboardHistory` = `0`  
+  **Technical Function:** Configures user preferences to suppress lock screen notifications, disable clipboard history, and enforce security controls.  
+  **Beneficial use case:** Maximizes data privacy and ensures clean lock compliance without manual friction.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enforce privacy and lock screen controls
@@ -326,45 +329,48 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "AllowClipboardHistory" -Value 0 -Type DWord
     ```
 
+
 ---
 
 ### Item 08: Auto-Update IANA IP Blocklist to Hosts File
 
-*   **Policy Name:** Auto-Update IANA IP Blocklist to Hosts File via Silent Admin Task
-*   **Target State:** `Disabled` (Option Only)
-*   **Registry Hive:** N/A (System Hosts File)
-*   **Configuration Values:** 
-    *   `HostsBlocklist` = `0`
-*   **Technical Function:** Appends massive IANA unallocated/bogon IP blocklists directly to the local Windows hosts file.
-*   **Beneficial use case:** Blocks malicious domain staging infrastructure natively at the endpoint DNS resolution layer.
-*   **Operational Impact Profile:**
-    > [!CAUTION]
-    > **System/Feature Break Risk: Critical** — Catastrophically degrades DNS Client service performance (Dnscache), spikes CPU utilization, and breaks legitimate CDN or game server lobby lookups.
-    *   **NOC/Performance Warnings:** Severe CPU spiking and network latency on name resolution.
-*   **PowerShell Deployment Orchestration:**
+> [!CAUTION]  
+> **Operational Impact:**  
+> **System / Feature Break Risk: Critical** — Catastrophically degrades DNS Client service performance (Dnscache), spikes CPU utilization, and breaks legitimate CDN or game server lobby lookups.  
 
+* **Policy Name:** Auto-Update IANA IP Blocklist to Hosts File via Silent Admin Task  
+  **Target State:** `Disabled` (Option Only)  
+  **Registry Hive:** N/A (System Hosts File)  
+  **Configuration Values:** `HostsBlocklist` = `0`  
+  **Technical Function:** Appends massive IANA unallocated/bogon IP blocklists directly to the local Windows hosts file.  
+  **Beneficial use case:** Blocks malicious domain staging infrastructure natively at the endpoint DNS resolution layer.  
+  **NOC/Performance Warnings:** Severe CPU spiking and network latency on name resolution.  
+
+* **PowerShell Deployment Orchestration:**
     ```powershell
     # Auto-Update IANA IP Blocklist (Option Only - High Performance Risk)
     $HostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
     Add-Content -Path $HostsPath -Value "`n# Bogon blocklist disabled in baseline"
     ```
 
+
 ---
 
 ### Item 09: Windows Update Enforcement and Metered Bypass
 
-*   **Policy Name:** Windows Update Enforcement and Metered Bypass
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate`
-*   **Configuration Values:** 
-    *   `AllowAutoWindowsUpdateDownloadOverMeteredNetwork` = `1`
-*   **Technical Function:** Overrides metered connection restrictions for critical patches and schedules daily automated execution with non-forced restarts.
-*   **Beneficial use case:** Guarantees critical patches deploy across any available network layer while safeguarding open creative/business data against unexpected reboots.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Background download bandwidth usage on metered cellular links.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Background download bandwidth usage on metered cellular links.  
+
+* **Policy Name:** Windows Update Enforcement and Metered Bypass  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate`  
+  **Configuration Values:** `AllowAutoWindowsUpdateDownloadOverMeteredNetwork` = `1`  
+  **Technical Function:** Overrides metered connection restrictions for critical patches and schedules daily automated execution with non-forced restarts.  
+  **Beneficial use case:** Guarantees critical patches deploy across any available network layer while safeguarding open creative/business data against unexpected reboots.  
+**NOC/Performance Warnings:** Background download bandwidth usage on metered cellular links.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Bypass metered network blocks for Windows Update
@@ -373,47 +379,51 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "AllowAutoWindowsUpdateDownloadOverMeteredNetwork" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 10: Enable ELAM (Early Launch Anti-Malware)
 
-*   **Policy Name:** Enable ELAM (Early Launch Anti-Malware)
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control\EarlyLaunch`
-*   **Configuration Values:** 
-    *   `DriverLoadPolicy` = `1`
-*   **Technical Function:** Initializes verified anti-malware kernel drivers first during the boot sequence via post-deployment startup tasking, preceding third-party software drivers.
-*   **Beneficial use case:** Prevents early-boot rootkits from initializing or blinding the security stack before Windows loads.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None.  
+
+* **Policy Name:** Enable ELAM (Early Launch Anti-Malware)  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control\EarlyLaunch`  
+  **Configuration Values:** `DriverLoadPolicy` = `1`  
+  **Technical Function:** Initializes verified anti-malware kernel drivers first during the boot sequence via post-deployment startup tasking, preceding third-party software drivers.  
+  **Beneficial use case:** Prevents early-boot rootkits from initializing or blinding the security stack before Windows loads.
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Initialize ELAM post-OOBE via scheduled task
-    $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -Command "reg add HKLM\SYSTEM\CurrentControlSet\Control\EarlyLaunch /v DriverLoadPolicy /t REG_DWORD /d 1 /f; Unregister-ScheduledTask -TaskName ''EnableELAMPostOOBE'' -Confirm:$false"'
+    $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -Command "reg add         HKLM\SYSTEM\CurrentControlSet\Control\EarlyLaunch /v DriverLoadPolicy /t REG_DWORD /d 1 /f; Unregister-ScheduledTask -TaskName         ''EnableELAMPostOOBE'' -Confirm:$false"'
     $Trigger = New-ScheduledTaskTrigger -AtStartup
-    Register-ScheduledTask -TaskName 'EnableELAMPostOOBE' -Action $Action -Trigger $Trigger -User "NT AUTHORITY\SYSTEM" -RunLevel Highest -Force | Out-Null
+    Register-ScheduledTask -TaskName 'EnableELAMPostOOBE' -Action $Action -Trigger $Trigger -User "NT AUTHORITY\SYSTEM" -RunLevel Highest         -Force | Out-Null
     ```
+
+
 
 ---
 
 ### Item 11: Disable Location Services System-Wide
 
-*   **Policy Name:** Disable Location Services System-Wide
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors`
-*   **Configuration Values:** 
-    *   `DisableLocation` = `1`
-    *   `DisableWindowsLocationProvider` = `1`
-*   **Technical Function:** Deactivates native Windows Location Provider, geofencing APIs, and location scripting backends system-wide.
-*   **Beneficial use case:** Enhances baseline data privacy and eliminates background telemetry scanning.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Regional maps or weather widgets require manual postcode entry.
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Regional maps or weather widgets require manual postcode entry.  
+
+* **Policy Name:** Disable Location Services System-Wide  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors`  
+  **Configuration Values:** `DisableLocation` = `1`, `DisableWindowsLocationProvider` = `1`  
+  **Technical Function:** Deactivates native Windows Location Provider, geofencing APIs, and location scripting backends system-wide.  
+  **Beneficial use case:** Enhances baseline data privacy and eliminates background telemetry scanning.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Disable system-wide location services
@@ -423,22 +433,25 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "DisableWindowsLocationProvider" -Value 1 -Type DWord
     ```
 
+
+
 ---
 
 ### Item 12: Enable svchost.exe Mitigations
 
-*   **Policy Name:** Enable svchost.exe Mitigations (Enterprise/Pro Check)
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control`
-*   **Configuration Values:** 
-    *   `SvcHostSplitThresholdInKB` = `[Dynamic RAM Calculation]`
-*   **Technical Function:** Enforces strict process creation limits and dynamic RAM-based splitting thresholds on core Service Host (`svchost.exe`) instances.
-*   **Beneficial use case:** Lowers idle RAM overhead by 400MB–800MB and prevents binary exploitation inside hosting tasks.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Optimizes memory distribution across multi-core systems.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Optimizes memory distribution across multi-core systems.  
+
+* **Policy Name:** Enable svchost.exe Mitigations (Enterprise/Pro Check)  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control`  
+  **Configuration Values:** `SvcHostSplitThresholdInKB` = `[Dynamic RAM Calculation]`  
+  **Technical Function:** Enforces strict process creation limits and dynamic RAM-based splitting thresholds on core Service Host (`svchost.exe`) instances.  
+  **Beneficial use case:** Lowers idle RAM overhead by 400MB–800MB and prevents binary exploitation inside hosting tasks.  
+  **NOC/Performance Warnings:** Optimizes memory distribution across multi-core systems.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Configure dynamic SvcHost process grouping based on physical memory
@@ -447,22 +460,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control' -Name 'SvcHostSplitThresholdInKB' -Value $Threshold -Type DWord
     ```
 
+
 ---
 
 ### Item 13: Enhanced Mode Search for Windows Indexer
 
-*   **Policy Name:** Enhanced Mode Search for Windows Indexer
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`
-*   **Configuration Values:** 
-    *   `EnableEnhancedSearch` = `1`
-*   **Technical Function:** Instructs Windows indexing service to crawl across all internal system directories and user drives rather than restricted libraries.
-*   **Beneficial use case:** Speeds up local search queries for code files, documents, and assets scattered outside standard paths.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Initial disk indexing creates background I/O overhead (recommended for SSDs only).
-    *   **NOC/Performance Warnings:** Temporary disk indexing overhead post-deployment.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Initial disk indexing creates background I/O overhead (recommended for SSDs only).  
+
+* **Policy Name:** Enhanced Mode Search for Windows Indexer  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`  
+  **Configuration Values:** `EnableEnhancedSearch` = `1`  
+  **Technical Function:** Instructs Windows indexing service to crawl across all internal system directories and user drives rather than restricted libraries.  
+  **Beneficial use case:** Speeds up local search queries for code files, documents, and assets scattered outside standard paths.  
+  **NOC/Performance Warnings:** Temporary disk indexing overhead post-deployment.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enable Enhanced Search Mode for Windows Indexer
@@ -471,22 +486,25 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "EnableEnhancedSearch" -Value 1 -Type DWord
     ```
 
+
+
 ---
 
 ### Item 14: Edge Browser Updates over Metered Networks
 
-*   **Policy Name:** Edge Browser Updates over Metered Networks
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate`
-*   **Configuration Values:** 
-    *   `UpdateDefault` = `1`
-*   **Technical Function:** Configures Microsoft Edge Enterprise update channels to explicitly bypass metered connection restrictions.
-*   **Beneficial use case:** Ensures zero-day exploitation patching occurs immediately, regardless of connection status.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Minimal background update downloads.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Minimal background update downloads.  
+
+* **Policy Name:** Edge Browser Updates over Metered Networks  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate`  
+  **Configuration Values:** `UpdateDefault` = `1`  
+  **Technical Function:** Configures Microsoft Edge Enterprise update channels to explicitly bypass metered connection restrictions.  
+  **Beneficial use case:** Ensures zero-day exploitation patching occurs immediately, regardless of connection status.  
+  **NOC/Performance Warnings:** Minimal background update downloads.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Allow Edge updates over metered connections
@@ -495,188 +513,207 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "UpdateDefault" -Value 1 -Type DWord
     ```
 
+
+
 ---
 
 ### Item 15: Custom Visual Filters for Windows Event Viewer
 
-*   **Policy Name:** Custom Visual Filters for Windows Event Viewer
-*   **Target State:** `Disabled` (Anti-Forensic Profile)
-*   **Registry Hive:** N/A (Event Viewer XML Views)
-*   **Configuration Values:** None
-*   **Technical Function:** Creates pre-filtered, structured custom XML views inside local Event Viewer targeting specific auditing IDs.
-*   **Beneficial use case:** Simplifies manual endpoint forensic analysis and troubleshooting for security incidents.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None (Omitted in baseline to support anti-forensic posture).
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None (Omitted in baseline to support anti-forensic posture).  
 
+* **Policy Name:** Custom Visual Filters for Windows Event Viewer  
+  **Target State:** `Disabled` (Anti-Forensic Profile)  
+  **Registry Hive:** N/A (Event Viewer XML Views)  
+  **Configuration Values:** None  
+  **Technical Function:** Creates pre-filtered, structured custom XML views inside local Event Viewer targeting specific auditing IDs.  
+  **Beneficial use case:** Simplifies manual endpoint forensic analysis and troubleshooting for security incidents.  
+  **NOC/Performance Warnings:** None (Omitted in baseline to support anti-forensic posture).  
+
+* **PowerShell Deployment Orchestration:**
+    
     ```powershell
     # Custom XML views omitted per anti-forensic posture
     ```
+
+
 
 ---
 
 ### Item 16: Enable Command Line Process Auditing
 
-*   **Policy Name:** Enable Command Line Process Auditing
-*   **Target State:** `Disabled` (Anti-Forensic Profile)
-*   **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit`
-*   **Configuration Values:** 
-    *   `ProcessCreationIncludeCmdLine_Enabled` = `0`
-*   **Technical Function:** Configures process creation auditing policies to log full command-line arguments and process strings inside Event ID 4688.
-*   **Beneficial use case:** Forensic visibility into arguments passed to system utilities during execution.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Increased Event Log verbosity (disabled to prevent forensic artifacts).
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]
+> **Operational Impact:**
+> **System/Feature Break Risk: No Risk** — Increased Event Log verbosity (disabled to prevent forensic artifacts).
+
+* **Policy Name:** Enable Command Line Process Auditing  
+  **Target State:** `Disabled` (Anti-Forensic Profile)  
+  **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit`  
+  **Configuration Values:** `ProcessCreationIncludeCmdLine_Enabled` = `0`  
+  **Technical Function:** Configures process creation auditing policies to log full command-line arguments and process strings inside Event ID 4688.  
+  **Beneficial use case:** Forensic visibility into arguments passed to system utilities during execution.  
+  **NOC/Performance Warnings:** Increased Event Log verbosity (disabled to prevent forensic artifacts).  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Disable command-line auditing for anti-forensic compliance
     auditpol /set /subcategory:"Process Creation" /success:disable /failure:disable | Out-Null
     ```
 
+
 ---
 
 ### Item 17: Configure Windows SSH to Secure MACs Only
 
-*   **Policy Name:** Configure Windows SSH to Secure MACs Only
-*   **Target State:** `Enabled`
-*   **Registry Hive / File:** `C:\ProgramData\ssh\sshd_config`
-*   **Configuration Values:** 
-    *   `MACs` = `hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com`
-*   **Technical Function:** Restricts native Windows OpenSSH client/server configuration to use modern Encrypt-then-Mac (ETM) algorithms.
-*   **Beneficial use case:** Protects remote terminal connections from cryptographic manipulation attacks.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Rejects connections from extremely old legacy Linux/SSH endpoints.
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Rejects connections from extremely old legacy Linux/SSH endpoints.  
+
+* **Policy Name:** Configure Windows SSH to Secure MACs Only  
+  **Target State:** `Enabled`  
+  **Registry Hive / File:** `C:\ProgramData\ssh\sshd_config`  
+  **Configuration Values:** `MACs` = `hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com`  
+  **Technical Function:** Restricts native Windows OpenSSH client/server configuration to use modern Encrypt-then-Mac (ETM) algorithms.  
+  **Beneficial use case:** Protects remote terminal connections from cryptographic manipulation attacks.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enforce secure ETM MACs in OpenSSH configuration
     $SshConfigPath = "$env:ProgramData\ssh\sshd_config"
     if (Test-Path $SshConfigPath) {
-        Add-Content -Path $SshConfigPath -Value "`nMACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com"
-        Restart-Service -Name 'sshd' -ErrorAction SilentlyContinue
+    Add-Content -Path $SshConfigPath -Value "`nMACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com"
+    Restart-Service -Name 'sshd' -ErrorAction SilentlyContinue
     }
     ```
+
+
 
 ---
 
 ### Item 18: Enable Support for Long Paths
 
-*   **Policy Name:** Enable Support for Long Paths
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`
-*   **Configuration Values:** 
-    *   `LongPathsEnabled` = `1`
-*   **Technical Function:** Overrides the legacy `MAX_PATH` file system limitation, unlocking directory paths beyond 260 characters.
-*   **Beneficial use case:** Essential for creative workflows, deep nested Adobe project directories, CAD mappings, and heavy audio sound-library packages.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None.  
+
+* **Policy Name:** Enable Support for Long Paths  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`  
+  **Configuration Values:** `LongPathsEnabled` = `1`  
+  **Technical Function:** Overrides the legacy `MAX_PATH` file system limitation, unlocking directory paths beyond 260 characters.  
+  **Beneficial use case:** Essential for creative workflows, deep nested Adobe project directories, CAD mappings, and heavy audio sound-library packages.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enable long path support across the file system
     Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 19: Force Strong Key Protections for Computer-Stored User Keys
 
-*   **Policy Name:** Force Strong Key Protections for Computer-Stored User Keys
-*   **Target State:** `Disabled` (Option Only)
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Cryptography`
-*   **Configuration Values:** 
-    *   `ForceKeyProtection` = `2`
-*   **Technical Function:** Forces Windows to prompt users with a mandatory confirmation dialog when a cryptographic key is accessed for the first time.
-*   **Beneficial use case:** Prevents silent behind-the-scenes key extraction by background malware processes.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Moderate** — Can stall automated developer CI/CD build pipelines relying on rapid silent key auth.
-    *   **NOC/Performance Warnings:** Interactive prompt friction for automated application start sequences.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Moderate** — Can stall automated developer CI/CD build pipelines relying on rapid silent key auth.  
+
+* **Policy Name:** Force Strong Key Protections for Computer-Stored User Keys  
+  **Target State:** `Disabled` (Option Only)  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Cryptography`  
+  **Configuration Values:** `ForceKeyProtection` = `2`  
+  **Technical Function:** Forces Windows to prompt users with a mandatory confirmation dialog when a cryptographic key is accessed for the first time.  
+  **Beneficial use case:** Prevents silent behind-the-scenes key extraction by background malware processes.  
+  **NOC/Performance Warnings:** Interactive prompt friction for automated application start sequences.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
-    # Force strong key protections (Option Only)
-    $Path = "HKLM:\SOFTWARE\Policies\Microsoft\Cryptography"
-    if (-not (Test-Path $Path)) { New-Item -Path$Path -Force | Out-Null }
-    Set-ItemProperty -Path $Path -Name "ForceKeyProtection" -Value 2 -Type DWord
+  # Force strong key protections (Option Only)
+  $Path = "HKLM:\SOFTWARE\Policies\Microsoft\Cryptography"
+  if (-not (Test-Path $Path)) { New-Item -Path$Path -Force | Out-Null }
+  Set-ItemProperty -Path $Path -Name "ForceKeyProtection" -Value 2 -Type DWord
     ```
+
 
 ---
 
 ### Item 20: Privacy Toggles, Experience Control, and Cloud Mitigation Matrix
 
-*   **Policy Name:** Privacy Toggles, Experience Control, and Cloud Mitigation Matrix
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`
-*   **Configuration Values:** 
-    *   `DisableWindowsConsumerFeatures` = `1`
-*   **Technical Function:** Disables online tips, Find My Device, automated speech analysis, and advertising trackers while preserving device driver metadata and casting pipelines.
-*   **Beneficial use case:** Eradicates telemetry framework and advertising tracking vectors.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None.  
+
+* **Policy Name:** Privacy Toggles, Experience Control, and Cloud Mitigation Matrix  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`  
+  **Configuration Values:** `DisableWindowsConsumerFeatures` = `1`  
+  **Technical Function:** Disables online tips, Find My Device, automated speech analysis, and advertising trackers while preserving device driver metadata and casting pipelines.  
+  **Beneficial use case:** Eradicates telemetry framework and advertising tracking vectors.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Neutralize consumer features and telemetry data collection
-    reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent' /v 'DisableWindowsConsumerFeatures' /t REG_DWORD /d 1 /f 2>&1 | Out-Null
+    reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent' /v 'DisableWindowsConsumerFeatures' /t REG_DWORD /d 1 /f 2>&1 | Out-        Null
     reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection' /v 'AllowTelemetry' /t REG_DWORD /d 0 /f 2>&1 | Out-Null
     ```
+
 
 ---
 
 ### Item 21: Display Invisible Spoofed Extensions (.url, .pif, .lnk)
 
-*   **Policy Name:** Display Invisible Spoofed Extensions (.url, .pif, .lnk)
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`
-*   **Configuration Values:** 
-    *   `HideFileExt` = `0`
-    *   `ShowSuperHidden` = `1`
-*   **Technical Function:** Enforces deep Registry parameters in user profile hives forcing Windows Explorer to display extension types traditionally obscured.
-*   **Beneficial use case:** Exposes malicious file masquerading tactics (e.g., `document.pdf.url` displaying as a real PDF).
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None.  
+
+* **Policy Name:** Display Invisible Spoofed Extensions (.url, .pif, .lnk)  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`  
+  **Configuration Values:** `HideFileExt` = `0`, `ShowSuperHidden` = `1`  
+  **Technical Function:** Enforces deep Registry parameters in user profile hives forcing Windows Explorer to display extension types traditionally obscured.  
+  **Beneficial use case:** Exposes malicious file masquerading tactics (e.g., `document.pdf.url` displaying as a real PDF).
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Configure default user profile to display known file extensions
     $Hive = 'C:\Users\Default\NTUSER.DAT'
     if (Test-Path $Hive) {
-        reg load 'HKU\DefaultUser' $Hive 2>&1 | Out-Null
-        Set-ItemProperty -Path 'Registry::HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'HideFileExt' -Value 0 -Type DWord -Force
-        Set-ItemProperty -Path 'Registry::HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'ShowSuperHidden' -Value 1 -Type DWord -Force
-        [GC]::Collect(); reg unload 'HKU\DefaultUser' 2>&1 | Out-Null
+    reg load 'HKU\DefaultUser' $Hive 2>&1 | Out-Null
+    Set-ItemProperty -Path 'Registry::HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'HideFileExt' -        Value 0 -Type DWord -Force
+    Set-ItemProperty -Path 'Registry::HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name         'ShowSuperHidden' -Value 1 -Type DWord -Force
+    [GC]::Collect(); reg unload 'HKU\DefaultUser' 2>&1 | Out-Null
     }
     ```
+
 
 ---
 
 ### Item 22: AMSI Cryptographic Signing Enforcement
 
-*   **Policy Name:** AMSI Cryptographic Signing Enforcement for Third-Party Security Provider Products
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\AMSI`
-*   **Configuration Values:** 
-    *   `RequireSignatureValidation` = `1`
-*   **Technical Function:** Configures Anti-Malware Scan Interface (AMSI) to strictly demand fully authentic cryptographic certificates for security tools attempting hooks.
-*   **Beneficial use case:** Prevents rogue or fake security packages from executing and mimicking antivirus software.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Blocks unsigned third-party debugging or monitoring tools lacking valid publisher certs.
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Blocks unsigned third-party debugging or monitoring tools lacking valid publisher certs.  
+
+* **Policy Name:** AMSI Cryptographic Signing Enforcement for Third-Party Security Provider Products  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\AMSI`  
+  **Configuration Values:** `RequireSignatureValidation` = `1`  
+  **Technical Function:** Configures Anti-Malware Scan Interface (AMSI) to strictly demand fully authentic cryptographic certificates for security tools attempting hooks.  
+  **Beneficial use case:** Prevents rogue or fake security packages from executing and mimicking antivirus software.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enforce mandatory cryptographic signature validation for AMSI providers
@@ -685,22 +722,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "RequireSignatureValidation" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 23: Disable the WebClient Service
 
-*   **Policy Name:** Disable the WebClient Service
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Services\WebClient`
-*   **Configuration Values:** 
-    *   `Start` = `4`
-*   **Technical Function:** Deactivates and stops the legacy Windows WebDAV system service (`WebClient`).
-*   **Beneficial use case:** Dramatically reduces vulnerability to remote NTLM credential harvesting and WebDAV relay attacks via malicious shortcuts.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Moderate** — Blocks SharePoint document library web folder mappings (OneDrive native sync remains unaffected).
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Moderate** — Blocks SharePoint document library web folder mappings (OneDrive native sync remains unaffected).  
+
+* **Policy Name:** Disable the WebClient Service  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Services\WebClient`  
+  **Configuration Values:** `Start` = `4`  
+  **Technical Function:** Deactivates and stops the legacy Windows WebDAV system service (`WebClient`).  
+  **Beneficial use case:** Dramatically reduces vulnerability to remote NTLM credential harvesting and WebDAV relay attacks via malicious shortcuts.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Disable and stop WebClient (WebDAV) service
@@ -708,22 +747,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Stop-Service -Name 'WebClient' -Force -ErrorAction SilentlyContinue
     ```
 
+
 ---
 
 ### Item 24: Disable Smart Multi-Homed Name Resolution
 
-*   **Policy Name:** Disable Smart Multi-Homed Name Resolution
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient`
-*   **Configuration Values:** 
-    *   `DisableSmartNameResolution` = `1`
-*   **Technical Function:** Prevents Windows from concurrently broadcasting DNS queries across all active network adapters, mitigating fallback leaks.
-*   **Beneficial use case:** Eliminates severe DNS leaks when routing traffic through corporate VPN tunnels or secure gateways.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Streamlines DNS query routing.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Streamlines DNS query routing.  
+
+* **Policy Name:** Disable Smart Multi-Homed Name Resolution  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient`  
+  **Configuration Values:** `DisableSmartNameResolution` = `1`  
+  **Technical Function:** Prevents Windows from concurrently broadcasting DNS queries across all active network adapters, mitigating fallback leaks.  
+  **Beneficial use case:** Eliminates severe DNS leaks when routing traffic through corporate VPN tunnels or secure gateways.  
+  **NOC/Performance Warnings:** Streamlines DNS query routing.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Disable Smart Multi-Homed Name Resolution
@@ -732,24 +773,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "DisableSmartNameResolution" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 25: Protocol Hardening (LMHOSTS, SMB 3.1+, QUIC)
 
-*   **Policy Name:** Protocol Hardening (LMHOSTS, HTTP Printing, SMB 3.1+, SMB Encryption, QUIC)
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters`
-*   **Configuration Values:** 
-    *   `EnableLMHOSTS` = `0`
-    *   `RequireSecuritySignature` = `1`
-    *   `EncryptData` = `1`
-*   **Technical Function:** Disables NetBIOS, LMHOSTS, and HTTP printing; forces SMB interactions exclusively to encrypted 3.1+ paths with mandatory signing.
-*   **Beneficial use case:** Hardens local file share and printing vectors against interception and man-in-the-middle attacks.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Moderate** — Disabling HTTP printing breaks legacy office network printers lacking raw TCP/IPP support.
-    *   **NOC/Performance Warnings:** Enhanced cryptographic overhead on high-throughput file transfers.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Moderate** — Disabling HTTP printing breaks legacy office network printers lacking raw TCP/IPP support.  
+
+* **Policy Name:** Protocol Hardening (LMHOSTS, HTTP Printing, SMB 3.1+, SMB Encryption, QUIC)  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters`  
+  **Configuration Values:** `EnableLMHOSTS` = `0`, `RequireSecuritySignature` = `1`, `EncryptData` = `1`  
+  **Technical Function:** Disables NetBIOS, LMHOSTS, and HTTP printing; forces SMB interactions exclusively to encrypted 3.1+ paths with mandatory signing.  
+  **Beneficial use case:** Hardens local file share and printing vectors against interception and man-in-the-middle attacks.  
+  **NOC/Performance Warnings:** Enhanced cryptographic overhead on high-throughput file transfers.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Harden protocol bindings and enforce SMB3 encryption
@@ -758,69 +799,75 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-SmbClientConfiguration -RequireSecuritySignature $true -Force -ErrorAction SilentlyContinue
     ```
 
+
 ---
 
 ### Item 26: Legacy Component Evacuation
 
-*   **Policy Name:** Legacy/Deprecating Component Evacuation (PowerShell v2, WordPad, VBScript, WMIC, ISE)
-*   **Target State:** `Enabled`
-*   **Registry / Capability:** Windows Capability Store
-*   **Configuration Values:** 
-    *   `WordPad` = `Removed`
-*   **Technical Function:** Eradicates outdated, high-risk components targeted for deprecation by Microsoft, establishing Windows Terminal and modern PowerShell as standards.
-*   **Beneficial use case:** Removes historical attack surfaces used by malicious payloads to execute legacy macros.
-*   **Operational Impact Profile:**
-    > [!CAUTION]
-    > **System/Feature Break Risk: Critical** — Breaks legacy enterprise batch frameworks or older CAD/GIS macros relying on underlying VBScript or WMIC processes.
-    *   **NOC/Performance Warnings:** Reduces storage footprint and memory attack surface.
-*   **PowerShell Deployment Orchestration:**
+> [!CAUTION]  
+> **Operational Impact:**  
+> **System / Feature Break Risk: Critical** — Breaks legacy enterprise batch frameworks or older CAD/GIS macros relying on underlying VBScript or WMIC processes.  
+
+* **Policy Name:** Legacy/Deprecating Component Evacuation (PowerShell v2, WordPad, VBScript, WMIC, ISE)  
+  **Target State:** `Enabled`  
+  **Registry / Capability:** Windows Capability Store  
+  **Configuration Values:** `WordPad` = `Removed`  
+  **Technical Function:** Eradicates outdated, high-risk components targeted for deprecation by Microsoft, establishing Windows Terminal and modern PowerShell as standards.  
+  **Beneficial use case:** Removes historical attack surfaces used by malicious payloads to execute legacy macros.  
+  **NOC/Performance Warnings:** Reduces storage footprint and memory attack surface.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Evacuate legacy features (WordPad & PowerShell v2)
     Remove-WindowsCapability -Online -Name "Microsoft.Windows.WordPad~~~~0.0.1.0" -ErrorAction SilentlyContinue | Out-Null
-    Disable-WindowsOptionalFeature -Online -FeatureName 'MicrosoftWindowsPowerShellV2Root' -NoRestart -ErrorAction SilentlyContinue | Out-Null
+    Disable-WindowsOptionalFeature -Online -FeatureName 'MicrosoftWindowsPowerShellV2Root' -NoRestart -ErrorAction SilentlyContinue |         Out-Null
     ```
+
 
 ---
 
 ### Item 27: Unused Driver Store Cleanup Post-Install
 
-*   **Policy Name:** Unused Driver Store Cleanup Post-Install
-*   **Target State:** `Enabled`
-*   **Registry / Task Scheduler:** Post-OOBE Task
-*   **Configuration Values:** 
-    *   `DriverScrubTask` = `Active`
-*   **Technical Function:** Audits operating system driver stack post-OOBE, scrubbing irrelevant hardware profiles while explicitly whitelisting Xbox and core peripherals.
-*   **Beneficial use case:** Shrinks storage footprint and stops unneeded drivers from interacting with system kernel pathways.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Whitelists major IHV drivers (Intel, AMD, NVIDIA, Microsoft, Xbox) to prevent device failure.
-    *   **NOC/Performance Warnings:** Background task execution during initial startup.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Whitelists major IHV drivers (Intel, AMD, NVIDIA, Microsoft, Xbox) to prevent device failure.  
+
+* **Policy Name:** Unused Driver Store Cleanup Post-Install  
+  **Target State:** `Enabled`  
+  **Registry / Task Scheduler:** Post-OOBE Task  
+  **Configuration Values:** `DriverScrubTask` = `Active`  
+  **Technical Function:** Audits operating system driver stack post-OOBE, scrubbing irrelevant hardware profiles while explicitly whitelisting Xbox and core peripherals.  
+  **Beneficial use case:** Shrinks storage footprint and stops unneeded drivers from interacting with system kernel pathways.  
+  **NOC/Performance Warnings:** Background task execution during initial startup.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Register Driver Store cleanup task post-OOBE
-    $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -Command "$Drivers = Get-WindowsDriver -Online -All \vert{} Where-Object {$_.Inbox -eq $false -and$_.ProviderName -notmatch ''Microsoft|Xbox|Intel|AMD|Advanced Micro Devices|NVIDIA'' }; foreach ($Dr in$Drivers) { pnputil /delete-driver $Dr.Driver /uninstall /force }; Unregister-ScheduledTask -TaskName ''DriverStoreCleanupPostOOBE'' -Confirm:$false"'
+    $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -Command "$Drivers = Get-        WindowsDriver -Online -All \vert{} Where-Object {$_.Inbox -eq $false -and$_.ProviderName -notmatch         ''Microsoft|Xbox|Intel|AMD|Advanced Micro Devices|NVIDIA'' }; foreach ($Dr in$Drivers) { pnputil /delete-driver $Dr.Driver /uninstall         /force }; Unregister-ScheduledTask -TaskName ''DriverStoreCleanupPostOOBE'' -Confirm:$false"'
     $Trigger = New-ScheduledTaskTrigger -AtStartup
-    Register-ScheduledTask -TaskName 'DriverStoreCleanupPostOOBE' -Action $Action -Trigger$Trigger -User "NT AUTHORITY\SYSTEM" -RunLevel Highest -Force | Out-Null
+    Register-ScheduledTask -TaskName 'DriverStoreCleanupPostOOBE' -Action $Action -Trigger$Trigger -User "NT AUTHORITY\SYSTEM" -RunLevel         Highest -Force | Out-Null
     ```
+
 
 ---
 
 ### Item 28: Universal Firewall Profile Verification & Listening Alerts
 
-*   **Policy Name:** Universal Firewall Profile Verification & Listening Alerts
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile`
-*   **Configuration Values:** 
-    *   `DisableNotifications` = `0`
-*   **Technical Function:** Enforces stateful Windows Defender Firewall operations across Public, Private, and Domain spaces with explicit notifications for port binding.
-*   **Beneficial use case:** Ensures network traffic visibility and alerts users to unauthorized local server socket bindings.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Interactive notification toasts on network listener creation.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Interactive notification toasts on network listener creation.  
+
+* **Policy Name:** Universal Firewall Profile Verification & Listening Alerts  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile`  
+  **Configuration Values:** `DisableNotifications` = `0`  
+  **Technical Function:** Enforces stateful Windows Defender Firewall operations across Public, Private, and Domain spaces with explicit notifications for port binding.  
+  **Beneficial use case:** Ensures network traffic visibility and alerts users to unauthorized local server socket bindings.  
+  **NOC/Performance Warnings:** Interactive notification toasts on network listener creation.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enable firewall notification toasts for application listening ports
@@ -829,22 +876,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "DisableNotifications" -Value 0 -Type DWord
     ```
 
+
 ---
 
 ### Item 29: Deactivate Secure Desktop Visual Isolation for UAC
 
-*   **Policy Name:** Deactivate Secure Desktop Visual Isolation for UAC Elevation prompts
-*   **Target State:** `Disabled` (Secure Desktop Retained)
-*   **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`
-*   **Configuration Values:** 
-    *   `PromptOnSecureDesktop` = `1`
-*   **Technical Function:** Forces User Account Control authentication windows to prompt over the isolated black screen layout (Secure Desktop).
-*   **Beneficial use case:** Prevents screen-scraping malware from capturing credentials or injecting fake click events into prompt dialogs.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk** — Preserves mandatory security isolation architecture.
-    *   **NOC/Performance Warnings:** Slight screen transition dimming during elevation.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Preserves mandatory security isolation architecture.  
+
+* **Policy Name:** Deactivate Secure Desktop Visual Isolation for UAC Elevation prompts  
+  **Target State:** `Disabled` (Secure Desktop Retained)  
+  **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`  
+  **Configuration Values:** `PromptOnSecureDesktop` = `1`  
+  **Technical Function:** Forces User Account Control authentication windows to prompt over the isolated black screen layout (Secure Desktop).  
+  **Beneficial use case:** Prevents screen-scraping malware from capturing credentials or injecting fake click events into prompt dialogs.  
+  **NOC/Performance Warnings:** Slight screen transition dimming during elevation.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Retain Secure Desktop isolation for UAC prompts
@@ -853,23 +902,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "PromptOnSecureDesktop" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 30: Configure Admin Approval Mode with Enhanced Privilege Protection
 
-*   **Policy Name:** Configure Admin Approval Mode with Enhanced Privilege Protection
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`
-*   **Configuration Values:** 
-    *   `ConsentPromptBehaviorAdmin` = `1`
-    *   `ValidateAdminCodeSignatures` = `1`
-*   **Technical Function:** Restricts implicit administrative access tokens, forcing full elevation validation via isolated process validation channels.
-*   **Beneficial use case:** Restricts malicious applications from silently piggybacking on pre-existing administrative permissions.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Standard UAC verification prompt friction.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Standard UAC verification prompt friction.  
+
+* **Policy Name:** Configure Admin Approval Mode with Enhanced Privilege Protection  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`  
+  **Configuration Values:** `ConsentPromptBehaviorAdmin` = `1`, `ValidateAdminCodeSignatures` = `1`  
+  **Technical Function:** Restricts implicit administrative access tokens, forcing full elevation validation via isolated process validation channels.  
+  **Beneficial use case:** Restricts malicious applications from silently piggybacking on pre-existing administrative permissions.  
+  **NOC/Performance Warnings:** Standard UAC verification prompt friction.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enforce strict Admin Approval Mode and code signature validation
@@ -879,22 +929,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "ValidateAdminCodeSignatures" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 31: Proximity Loss Remote Locking Matrix (Dynamic Lock)
 
-*   **Policy Name:** Proximity Loss Remote Locking Matrix (Dynamic Lock via Bluetooth)
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\System`
-*   **Configuration Values:** 
-    *   `EnableDynamicLock` = `1`
-*   **Technical Function:** Leverages Windows Dynamic Lock to monitor paired Bluetooth hardware (such as a smartphone), instantly locking the session when the user walks away.
-*   **Beneficial use case:** Eradicates human error risk of leaving active terminals unlocked in shared physical environments.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Bluetooth polling telemetry overhead.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Bluetooth polling telemetry overhead.  
+
+* **Policy Name:** Proximity Loss Remote Locking Matrix (Dynamic Lock via Bluetooth)  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\System`  
+  **Configuration Values:** `EnableDynamicLock` = `1`  
+  **Technical Function:** Leverages Windows Dynamic Lock to monitor paired Bluetooth hardware (such as a smartphone), instantly locking the session when the user walks away.  
+  **Beneficial use case:** Eradicates human error risk of leaving active terminals unlocked in shared physical environments.  
+  **NOC/Performance Warnings:** Bluetooth polling telemetry overhead.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enable Bluetooth proximity Dynamic Lock
@@ -903,47 +955,49 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "EnableDynamicLock" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 32: Brute-Force Anti-Hammering Parameters and Lock Screen Scrubbing
 
-*   **Policy Name:** Brute-Force Anti-Hammering Parameters and Lock Screen Scrubbing
-*   **Target State:** `Enabled`
-*   **Registry / Security Policy:** Local Security Authority (LSA) / Net Accounts
-*   **Configuration Values:** 
-    *   `LockoutThreshold` = `5`
-    *   `DontDisplayLastUserName` = `1`
-*   **Technical Function:** Enforces a rigid 5-attempt authentication failure lockout threshold, activation of account lock delays, and hiding of last logged-on usernames.
-*   **Beneficial use case:** Halts physical brute-force attacks at the device level without risking structural partition corruption.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Temporary account lockout upon consecutive incorrect PIN entries.
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Temporary account lockout upon consecutive incorrect PIN entries.  
+
+* **Policy Name:** Brute-Force Anti-Hammering Parameters and Lock Screen Scrubbing  
+  **Target State:** `Enabled`  
+  **Registry / Security Policy:** Local Security Authority (LSA) / Net Accounts  
+  **Configuration Values:** `LockoutThreshold` = `5`, `DontDisplayLastUserName` = `1`  
+  **Technical Function:** Enforces a rigid 5-attempt authentication failure lockout threshold, activation of account lock delays, and hiding of last logged-on usernames.  
+  **Beneficial use case:** Halts physical brute-force attacks at the device level without risking structural partition corruption.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enforce brute-force lockout thresholds and hide last username
     net accounts /lockoutthreshold:5 /lockoutduration:15 /lockoutwindow:15 1>nul 2>nul
-    Set-ItemProperty -Path 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'DontDisplayLastUserName' -Value 1 -Type DWord
+    Set-ItemProperty -Path 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'DontDisplayLastUserName' -Value 1 -        Type DWord
     ```
+
 
 ---
 
 ### Item 33: Legacy Cryptography Defund Matrix
 
-*   **Policy Name:** Legacy Cryptography Defund Matrix (TLS 1.0/1.1, MD5, Weak Ciphers)
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols`
-*   **Configuration Values:** 
-    *   `Enabled` (TLS 1.0/1.1 Client & Server) = `0`
-    *   `Enabled` (MD5 Schannel Hash) = `0`
-*   **Technical Function:** Hardens schannel bindings by deactivating obsolete TLS 1.0/1.1 protocols and weak hashing algorithms.
-*   **Beneficial use case:** Protects endpoint network handshakes against cryptographic downgrade attacks.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Moderate** — Breaks legacy database connectors or older Visual Studio extensions relying on legacy TLS 1.0/1.1 endpoints.
-    *   **NOC/Performance Warnings:** Modernized cipher suite handshaking.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Moderate** — Breaks legacy database connectors or older Visual Studio extensions relying on legacy TLS 1.0/1.1 endpoints.  
+
+* **Policy Name:** Legacy Cryptography Defund Matrix (TLS 1.0/1.1, MD5, Weak Ciphers)  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols`  
+  **Configuration Values:** `Enabled` (TLS 1.0/1.1 Client & Server) = `0`, `Enabled` (MD5 Schannel Hash) = `0`  
+  **Technical Function:** Hardens schannel bindings by deactivating obsolete TLS 1.0/1.1 protocols and weak hashing algorithms.  
+  **Beneficial use case:** Protects endpoint network handshakes against cryptographic downgrade attacks.  
+  **NOC/Performance Warnings:** Modernized cipher suite handshaking.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Disable legacy TLS 1.0/1.1 and MD5 schannel protocols
@@ -952,51 +1006,54 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     reg add "$SchannelPath\TLS 1.0\Server" /v 'Enabled' /t REG_DWORD /d 0 /f 2>&1 | Out-Null
     reg add "$SchannelPath\TLS 1.1\Client" /v 'Enabled' /t REG_DWORD /d 0 /f 2>&1 | Out-Null
     reg add "$SchannelPath\TLS 1.1\Server" /v 'Enabled' /t REG_DWORD /d 0 /f 2>&1 | Out-Null
-    reg add 'HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Hashes\MD5' /v 'Enabled' /t REG_DWORD /d 0 /f 2>&1 | Out-Null
+    reg add 'HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Hashes\MD5' /v 'Enabled' /t REG_DWORD /d 0 /f 2>&1 | Out-        Null
     ```
+
 
 ---
 
 ### Item 34: Platform Security Validation Prompt Engine & AMD Zen Silicon Alert
 
-*   **Policy Name:** Platform Security Validation Prompt Engine & AMD Zen Silicon Alert
-*   **Target State:** `Enabled`
-*   **Registry / WMI Query:** CIM Instance Check
-*   **Configuration Values:** 
-    *   `ZenSiliconCheck` = `Active`
-*   **Technical Function:** Enforces major security architectures (VBS, LSA, HVCI) and executes a runtime WMI check to detect AMD Zen silicon, prompting for strong BitLocker PINs.
-*   **Beneficial use case:** Ensures compliance with security controls while acknowledging hardware-specific processor risks (Zenbleed).
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** One-time OOBE hardware query check.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — One-time OOBE hardware query check.  
+
+* **Policy Name:** Platform Security Validation Prompt Engine & AMD Zen Silicon Alert  
+  **Target State:** `Enabled`  
+  **Registry / WMI Query:** CIM Instance Check  
+  **Configuration Values:** `ZenSiliconCheck` = `Active`  
+  **Technical Function:** Enforces major security architectures (VBS, LSA, HVCI) and executes a runtime WMI check to detect AMD Zen silicon, prompting for strong BitLocker PINs.  
+  **Beneficial use case:** Ensures compliance with security controls while acknowledging hardware-specific processor risks (Zenbleed).  
+  **NOC/Performance Warnings:** One-time OOBE hardware query check.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Conditional AMD Zen architecture alert for BitLocker hardening
     $CpuInfo = Get-CimInstance Win32_Processor
     if ($CpuInfo.Name -match 'Ryzen|Threadripper|EPYC') {
-        [System.Windows.MessageBox]::Show('AMD Zen Architecture Detected. Ensure BitLocker uses a strong 16-character PIN.', 'Moosehead Studio - Security Alert', 'OK', 'Warning') | Out-Null
+    [System.Windows.MessageBox]::Show('AMD Zen Architecture Detected. Ensure BitLocker uses a strong 16-character PIN.', 'Moosehead         Studio - Security Alert', 'OK', 'Warning') | Out-Null
     }
     ```
+
 
 ---
 
 ### Item 35: Enable Clipboard and Drive Redirection for Remote Desktop
 
-*   **Policy Name:** Enable Clipboard and Drive Redirection for Remote Desktop
-*   **Target State:** `Disabled` (Anti-Forensic Profile)
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services`
-*   **Configuration Values:** 
-    *   `fDisableCdm` = `1`
-    *   `fDisableClip` = `1`
-*   **Technical Function:** Blocks local users from transferring text or mounting storage paths through RDP sessions.
-*   **Beneficial use case:** Eliminates remote data exfiltration vectors and satisfies anti-forensic endpoint isolation mandates.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Prevents local file/clipboard sharing inside RDP sessions.
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Prevents local file/clipboard sharing inside RDP sessions.  
+
+* **Policy Name:** Enable Clipboard and Drive Redirection for Remote Desktop  
+  **Target State:** `Disabled` (Anti-Forensic Profile)  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services`  
+  **Configuration Values:** `fDisableCdm` = `1`, `fDisableClip` = `1`  
+  **Technical Function:** Blocks local users from transferring text or mounting storage paths through RDP sessions.  
+  **Beneficial use case:** Eliminates remote data exfiltration vectors and satisfies anti-forensic endpoint isolation mandates.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Block RDP clipboard and drive redirection for anti-forensic isolation
@@ -1004,22 +1061,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services' /v 'fDisableClip' /t REG_DWORD /d 1 /f 2>&1 | Out-Null
     ```
 
+
 ---
 
 ### Item 36: "Turn off Microsoft Consumer Experiences" State Override
 
-*   **Policy Name:** "Turn off Microsoft Consumer Experiences" State Override
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`
-*   **Configuration Values:** 
-    *   `DisableWindowsConsumerFeatures` = `1`
-*   **Technical Function:** Explicitly enables the policy to strip third-party promotional applications and pre-installed consumer game tiles.
-*   **Beneficial use case:** Prevents Windows from automatically pinning pre-installed promotional software on user desktops.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** None.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — None.  
+
+* **Policy Name:** "Turn off Microsoft Consumer Experiences" State Override  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`  
+  **Configuration Values:** `DisableWindowsConsumerFeatures` = `1`  
+  **Technical Function:** Explicitly enables the policy to strip third-party promotional applications and pre-installed consumer game tiles.  
+  **Beneficial use case:** Prevents Windows from automatically pinning pre-installed promotional software on user desktops.  
+  **NOC/Performance Warnings:** None.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enable Microsoft Consumer Experiences suppression
@@ -1028,48 +1087,50 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $Path -Name "DisableWindowsConsumerFeatures" -Value 1 -Type DWord
     ```
 
+
 ---
 
 ### Item 37: Allow Elevation from Standard User Accounts
 
-*   **Policy Name:** Allow Elevation from Standard User Accounts
-*   **Target State:** `Enabled`
-*   **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`
-*   **Configuration Values:** 
-    *   `ConsentPromptBehaviorUser` = `3`
-*   **Technical Function:** Configures UAC to prompt for administrator credentials when unprivileged accounts require elevation.
-*   **Beneficial use case:** Essential for daily productivity; allows installers and updates without full account logoff lifecycles.
-*   **Operational Impact Profile:**
-    > [!IMPORTANT]
-    > **System/Feature Break Risk: No Risk**
-    *   **NOC/Performance Warnings:** Standard administrative credential prompt friction.
-*   **PowerShell Deployment Orchestration:**
+> [!IMPORTANT]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: No Risk** — Standard administrative credential prompt friction.  
 
-    ```powershell
-    # Configure UAC credential prompt behavior for standard users
-    $Path = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
-    if (-not (Test-Path $Path)) { New-Item -Path$Path -Force | Out-Null }
-    Set-ItemProperty -Path $Path -Name "ConsentPromptBehaviorUser" -Value 3 -Type DWord
-    ```
+* **Policy Name:** Allow Elevation from Standard User Accounts  
+  **Target State:** `Enabled`  
+  **Registry Hive:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`  
+  **Configuration Values:** `ConsentPromptBehaviorUser` = `3`  
+  **Technical Function:** Configures UAC to prompt for administrator credentials when unprivileged accounts require elevation.  
+  **Beneficial use case:** Essential for daily productivity; allows installers and updates without full account logoff lifecycles.  
+  **NOC/Performance Warnings:** Standard administrative credential prompt friction.  
+
+* **PowerShell Deployment Orchestration:**
+
+  ```powershell
+  # Configure UAC credential prompt behavior for standard users
+  $Path = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
+  if (-not (Test-Path $Path)) { New-Item -Path$Path -Force | Out-Null }
+  Set-ItemProperty -Path $Path -Name "ConsentPromptBehaviorUser" -Value 3 -Type DWord
+  ```
+
 
 ---
 
 ### Item 38: Comprehensive Microsoft Defender Hardening Matrix
 
-*   **Policy Name:** Comprehensive Microsoft Defender Hardening Matrix & Sandbox Isolation
-*   **Target State:** `Enabled` (Modified Baseline)
-*   **Registry / MpPreference:** Defender Configuration Subsystem
-*   **Configuration Values:** 
-    *   `ArchiveBlockMaxDepth` = `20`
-    *   `ArchiveBlockMaxSize` = `2048`
-    *   `EnableIntelTdt` = `$true`
-*   **Technical Function:** Enforces Defender sandboxing (`MP_FORCE_USE_SANDBOX = 1`), AMSI signature validation, tuned archive scan bounds, and Intel TDT.
-*   **Beneficial use case:** Radically increases security while preventing Defender from inducing compilation lag or audio stutters in DAWs.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Balanced archive scan depth prevents CPU exhaustion during heavy file extraction.
-    *   **NOC/Performance Warnings:** Real-time protection optimized for workstation throughput.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Balanced archive scan depth prevents CPU exhaustion during heavy file extraction.  
+
+* **Policy Name:** Comprehensive Microsoft Defender Hardening Matrix & Sandbox Isolation  
+  **Target State:** `Enabled` (Modified Baseline)  
+  **Registry / MpPreference:** Defender Configuration Subsystem  
+  **Configuration Values:** `ArchiveBlockMaxDepth` = `20`, `ArchiveBlockMaxSize` = `2048`, `EnableIntelTdt` = `$true`  
+  **Technical Function:** Enforces Defender sandboxing (`MP_FORCE_USE_SANDBOX = 1`), AMSI signature validation, tuned archive scan bounds, and Intel TDT.  
+  **Beneficial use case:** Radically increases security while preventing Defender from inducing compilation lag or audio stutters in DAWs.  
+  **NOC/Performance Warnings:** Real-time protection optimized for workstation throughput.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Enforce Defender sandbox, Intel TDT, and balanced archive scanning limits
@@ -1077,23 +1138,24 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-MpPreference -ArchiveBlockMaxDepth 20 -ArchiveBlockMaxSize 2048 -EnableIntelTdt $true -ErrorAction SilentlyContinue
     ```
 
+
 ---
 
 ### Item 39: Commercial National Security Algorithm Suite Enforcement & Edge Isolation
 
-*   **Policy Name:** Commercial National Security Algorithm Suite Enforcement & Edge Rendering Isolation
-*   **Target State:** `Enabled` (Modified Baseline)
-*   **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Edge`
-*   **Configuration Values:** 
-    *   `EnhanceSecurityMode` = `1`
-    *   `EncryptedClientHelloEnabled` = `1`
-*   **Technical Function:** Restricts Edge policies to Balanced Enhanced Security Mode alongside ECH, DoH, and 3rd-party cookie blocking while omitting strict CNSA 2.0.
-*   **Beneficial use case:** Balances strict browser security isolation with public web service compatibility.
-*   **Operational Impact Profile:**
-    > [!WARNING]
-    > **System/Feature Break Risk: Low Risk** — Balanced security mode prevents web rendering slowdowns in design tools like Figma.
-    *   **NOC/Performance Warnings:** Secure memory containerization overhead in Edge processes.
-*   **PowerShell Deployment Orchestration:**
+> [!WARNING]  
+> **Operational Impact:**  
+> **System/Feature Break Risk: Low Risk** — Balanced security mode prevents web rendering slowdowns in design tools like Figma.  
+
+* **Policy Name:** Commercial National Security Algorithm Suite Enforcement & Edge Rendering Isolation  
+    **Target State:** `Enabled` (Modified Baseline)  
+    **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Edge`  
+    **Configuration Values:** `EnhanceSecurityMode` = `1`, `EncryptedClientHelloEnabled` = `1`, `BlockThirdPartyCookies` = `1`  
+    **Technical Function:** Restricts Edge policies to Balanced Enhanced Security Mode alongside ECH, DoH, and 3rd-party cookie blocking while omitting strict CNSA 2.0.  
+    **Beneficial use case:** Balances strict browser security isolation with public web service compatibility.  
+    **NOC/Performance Warnings:** Secure memory containerization overhead in Edge processes.  
+
+* **PowerShell Deployment Orchestration:**
 
     ```powershell
     # Configure Edge Balanced Enhanced Security Mode and privacy controls
@@ -1103,3 +1165,5 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     Set-ItemProperty -Path $EdgePath -Name 'EncryptedClientHelloEnabled' -Value 1 -Type DWord
     Set-ItemProperty -Path $EdgePath -Name 'BlockThirdPartyCookies' -Value 1 -Type DWord
     ```
+
+---
