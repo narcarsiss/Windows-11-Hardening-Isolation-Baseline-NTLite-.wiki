@@ -1,5 +1,3 @@
-# **THIS DOCUMENT IS STILL BEING FORMATTED - ALL CONTENT IS CURRENTLY ACCURATE**
-
 # 🏛️ Moosehead Studio: Enterprise Infrastructure Wiki
 
 > [!NOTE]
@@ -123,14 +121,14 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-## 🛑 Structural Exclusions & Environmental Exceptions
+## :exclamation: Structural Exclusions & Environmental Exceptions
 
 > [!CAUTION]
 > **COMPATIBILITY CONSTRAINTS:** Due to aggressive virtualization boundaries, stateful network unbinding rules, and security isolation primitives, the following platforms and deployment layers are **natively unsupported** or require manual override procedures within the post-installation pipeline:
 
-*   🛑 **Meta (Communication Blockade):** Interception layers natively drop telemetry tracking loops and localized server hooks across the host firewall boundary.
-*   🛑 **Cloud Host Inversion (Azure / Docker):** Virtualization-Based Security (VBS) and Hypervisor-Enforced Code Integrity (HVCI) scripts demand direct bare-metal hardware access, causing severe system execution loops if deployed inside pre-virtualized cloud nodes or containers.
-*   🛑 **SharePoint WebDAV Redirection:** The automated deactivation of the legacy Windows WebClient service blocks native File Explorer folder integration for WebDAV-based SharePoint mappings to secure credentials.
+*   :warning: **Meta (Communication Blockade):** Interception layers natively drop telemetry tracking loops and localized server hooks across the host firewall boundary.
+*   :warning: **Cloud Host Inversion (Azure / Docker):** Virtualization-Based Security (VBS) and Hypervisor-Enforced Code Integrity (HVCI) scripts demand direct bare-metal hardware access, causing severe system execution loops if deployed inside pre-virtualized cloud nodes or containers.
+*   :warning: **SharePoint WebDAV Redirection:** The automated deactivation of the legacy Windows WebClient service blocks native File Explorer folder integration for WebDAV-based SharePoint mappings to secure credentials.
 
 ![META](https://img.shields.io/badge/meta-0467DF?style=for-the-badge&logo=meta&logoColor=white) 
 ![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white) 
@@ -154,11 +152,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### 🛡️ Item 01: Strict Kernel-Mode App Control Policy
+### :paperclip: Item 01: Strict Kernel-Mode App Control Policy
 
 > [!CAUTION]  
 > **Operational Impact:**   
-> **System / Feature Break Risk: Critical** — Strictly blocks kernel-level anti-cheat platforms for competitive gaming (Riot Vanguard, FaceIt, Easy Anti-Cheat) and proprietary ASIO audio interface drivers (Focusrite, Behringer, Universal Audio).  
+> **System / Feature Break Risk:**  ```Critical``` — Strictly blocks kernel-level anti-cheat platforms for competitive gaming (Riot Vanguard, FaceIt, Easy Anti-Cheat) and proprietary ASIO audio interface drivers (Focusrite, Behringer, Universal Audio).  
 
 *  **Policy Name:** Strict Kernel-Mode App Control Policy  
    **Target State:** `Disabled` (Option Only)  
@@ -179,11 +177,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 02: WDAC App Control Policy (ISG & Driver Blocklists)
+### :paperclip: Item 02: WDAC App Control Policy (ISG & Driver Blocklists)
 
 > [!WARNING]
 > **Operational Impact:**  
-> **System/Feature Break Risk: Moderate** — Full user-mode ISG enforcement blocks newly compiled developer scripts, local game mods, and niche CAD/DAW plugins.
+> **System / Feature Break Risk:** ```Moderate``` — Full user-mode ISG enforcement blocks newly compiled developer scripts, local game mods, and niche CAD/DAW plugins.
 
 *  **Policy Name:** WDAC App Control Policy (Signed/Reputable ISG, Microsoft Block Rules, Driver Block Rules + Auto Update)
    **Target State:** `Modified Baseline` (Audit Only for ISG)  
@@ -204,11 +202,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 03: Incorporate a Windows Defender Known Blocklist
+### :paperclip: Item 03: Incorporate a Windows Defender Known Blocklist
 
 > [!IMPORTANT]
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Safe for gaming, business suites, and creative workstations.
+> **System / Feature Break Risk:** ``` No Risk``` — Safe for gaming, business suites, and creative workstations.
 
 *  **Policy Name:** Incorporate a Windows Defender Known Blocklist  
    **Target State:** `Enabled`  
@@ -229,11 +227,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 04: Disable Data Usage Warning for All Networks
+### :paperclip: Item 04: Disable Data Usage Warning for All Networks
 
 > [!IMPORTANT]
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk**
+> **System / Feature Break Risk:** ``` No Risk```
 
 *  **Policy Name:** Disable Data Usage Warning for All Networks (Except Tethering)
    **Target State:** `Enabled`
@@ -254,11 +252,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 05: Clear DDF and CSP Data Script Feature / Schedule
+### :paperclip: Item 05: Clear DDF and CSP Data Script Feature / Schedule
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Minimal scheduled disk I/O during execution windows.  
+> **System / Feature Break Risk:** ``` No Risk``` — Minimal scheduled disk I/O during execution windows.  
 
 * **Policy Name:** Clear DDF and CSP Data Script Feature / Schedule  
   **Target State:** `Enabled`  
@@ -280,11 +278,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 06: CBOM Post-Quantum Awareness Feature
+### :paperclip: Item 06: CBOM Post-Quantum Awareness Feature
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — CPU utilization overhead if executed as a real-time monitor.  
+> **System / Feature Break Risk:** ``` No Risk``` — CPU utilization overhead if executed as a real-time monitor.  
 
 * **Policy Name:** CBOM Post-Quantum Awareness Feature  
   **Target State:** `Disabled` (Option Only)  
@@ -305,11 +303,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 07: Explorer Configurations, Privacy Controls, and Lock Screen Timers
+### :paperclip: Item 07: Explorer Configurations, Privacy Controls, and Lock Screen Timers
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None.  
+> **System / Feature Break Risk:** ``` No Risk``` — None.  
 
 * **Policy Name:** Explorer Configurations, Privacy Controls, and Lock Screen Timers  
   **Target State:** `Enabled`  
@@ -332,11 +330,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 08: Auto-Update IANA IP Blocklist to Hosts File
+### :paperclip: Item 08: Auto-Update IANA IP Blocklist to Hosts File
 
 > [!CAUTION]  
 > **Operational Impact:**  
-> **System / Feature Break Risk: Critical** — Catastrophically degrades DNS Client service performance (Dnscache), spikes CPU utilization, and breaks legitimate CDN or game server lobby lookups.  
+> **System / Feature Break Risk:** ``` Critical``` — Catastrophically degrades DNS Client service performance (Dnscache), spikes CPU utilization, and breaks legitimate CDN or game server lobby lookups.  
 
 * **Policy Name:** Auto-Update IANA IP Blocklist to Hosts File via Silent Admin Task  
   **Target State:** `Disabled` (Option Only)  
@@ -356,11 +354,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 09: Windows Update Enforcement and Metered Bypass
+### :paperclip: Item 09: Windows Update Enforcement and Metered Bypass
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Background download bandwidth usage on metered cellular links.  
+> **System / Feature Break Risk:** ``` No Risk``` — Background download bandwidth usage on metered cellular links.  
 
 * **Policy Name:** Windows Update Enforcement and Metered Bypass  
   **Target State:** `Enabled`  
@@ -382,11 +380,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 10: Enable ELAM (Early Launch Anti-Malware)
+### :paperclip: Item 10: Enable ELAM (Early Launch Anti-Malware)
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None.  
+> **System / Feature Break Risk:** ``` No Risk``` — None.  
 
 * **Policy Name:** Enable ELAM (Early Launch Anti-Malware)  
   **Target State:** `Enabled`  
@@ -406,14 +404,13 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     ```
 
 
-
 ---
 
-### Item 11: Disable Location Services System-Wide
+### :paperclip: Item 11: Disable Location Services System-Wide
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Regional maps or weather widgets require manual postcode entry.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Regional maps or weather widgets require manual postcode entry.  
 
 * **Policy Name:** Disable Location Services System-Wide  
   **Target State:** `Enabled`  
@@ -434,14 +431,13 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     ```
 
 
-
 ---
 
-### Item 12: Enable svchost.exe Mitigations
+### :paperclip: Item 12: Enable svchost.exe Mitigations
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Optimizes memory distribution across multi-core systems.  
+> **System / Feature Break Risk:** ``` No Risk``` — Optimizes memory distribution across multi-core systems.  
 
 * **Policy Name:** Enable svchost.exe Mitigations (Enterprise/Pro Check)  
   **Target State:** `Enabled`  
@@ -463,11 +459,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 13: Enhanced Mode Search for Windows Indexer
+### :paperclip: Item 13: Enhanced Mode Search for Windows Indexer
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Initial disk indexing creates background I/O overhead (recommended for SSDs only).  
+> **System / Feature Break Risk:** ``` Low Risk``` — Initial disk indexing creates background I/O overhead (recommended for SSDs only).  
 
 * **Policy Name:** Enhanced Mode Search for Windows Indexer  
   **Target State:** `Enabled`  
@@ -487,14 +483,13 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     ```
 
 
-
 ---
 
-### Item 14: Edge Browser Updates over Metered Networks
+### :paperclip: Item 14: Edge Browser Updates over Metered Networks
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Minimal background update downloads.  
+> **System / Feature Break Risk:** ``` No Risk``` — Minimal background update downloads.  
 
 * **Policy Name:** Edge Browser Updates over Metered Networks  
   **Target State:** `Enabled`  
@@ -514,14 +509,13 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     ```
 
 
-
 ---
 
-### Item 15: Custom Visual Filters for Windows Event Viewer
+### :paperclip: Item 15: Custom Visual Filters for Windows Event Viewer
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None (Omitted in baseline to support anti-forensic posture).  
+> **System / Feature Break Risk:** ``` No Risk``` — None (Omitted in baseline to support anti-forensic posture).  
 
 * **Policy Name:** Custom Visual Filters for Windows Event Viewer  
   **Target State:** `Disabled` (Anti-Forensic Profile)  
@@ -538,14 +532,13 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     ```
 
 
-
 ---
 
-### Item 16: Enable Command Line Process Auditing
+### :paperclip: Item 16: Enable Command Line Process Auditing
 
 > [!IMPORTANT]
 > **Operational Impact:**
-> **System/Feature Break Risk: No Risk** — Increased Event Log verbosity (disabled to prevent forensic artifacts).
+> **System / Feature Break Risk:** ``` No Risk``` — Increased Event Log verbosity (disabled to prevent forensic artifacts).
 
 * **Policy Name:** Enable Command Line Process Auditing  
   **Target State:** `Disabled` (Anti-Forensic Profile)  
@@ -565,11 +558,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 17: Configure Windows SSH to Secure MACs Only
+### :paperclip: Item 17: Configure Windows SSH to Secure MACs Only
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Rejects connections from extremely old legacy Linux/SSH endpoints.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Rejects connections from extremely old legacy Linux/SSH endpoints.  
 
 * **Policy Name:** Configure Windows SSH to Secure MACs Only  
   **Target State:** `Enabled`  
@@ -591,14 +584,13 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
     ```
 
 
-
 ---
 
-### Item 18: Enable Support for Long Paths
+### :paperclip: Item 18: Enable Support for Long Paths
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None.  
+> **System / Feature Break Risk:** ``` No Risk``` — None.  
 
 * **Policy Name:** Enable Support for Long Paths  
   **Target State:** `Enabled`  
@@ -618,11 +610,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 19: Force Strong Key Protections for Computer-Stored User Keys
+### :paperclip: Item 19: Force Strong Key Protections for Computer-Stored User Keys
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Moderate** — Can stall automated developer CI/CD build pipelines relying on rapid silent key auth.  
+> **System / Feature Break Risk:** ``` Moderate``` — Can stall automated developer CI/CD build pipelines relying on rapid silent key auth.  
 
 * **Policy Name:** Force Strong Key Protections for Computer-Stored User Keys  
   **Target State:** `Disabled` (Option Only)  
@@ -644,11 +636,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 20: Privacy Toggles, Experience Control, and Cloud Mitigation Matrix
+### :paperclip: Item 20: Privacy Toggles, Experience Control, and Cloud Mitigation Matrix
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None.  
+> **System / Feature Break Risk:** ``` No Risk``` — None.  
 
 * **Policy Name:** Privacy Toggles, Experience Control, and Cloud Mitigation Matrix  
   **Target State:** `Enabled`  
@@ -669,11 +661,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 21: Display Invisible Spoofed Extensions (.url, .pif, .lnk)
+### :paperclip: Item 21: Display Invisible Spoofed Extensions (.url, .pif, .lnk)
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None.  
+> **System / Feature Break Risk:** ``` No Risk``` — None.  
 
 * **Policy Name:** Display Invisible Spoofed Extensions (.url, .pif, .lnk)  
   **Target State:** `Enabled`  
@@ -699,11 +691,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 22: AMSI Cryptographic Signing Enforcement
+### :paperclip: Item 22: AMSI Cryptographic Signing Enforcement
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Blocks unsigned third-party debugging or monitoring tools lacking valid publisher certs.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Blocks unsigned third-party debugging or monitoring tools lacking valid publisher certs.  
 
 * **Policy Name:** AMSI Cryptographic Signing Enforcement for Third-Party Security Provider Products  
   **Target State:** `Enabled`  
@@ -725,11 +717,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 23: Disable the WebClient Service
+### :paperclip: Item 23: Disable the WebClient Service
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Moderate** — Blocks SharePoint document library web folder mappings (OneDrive native sync remains unaffected).  
+> **System / Feature Break Risk:** ``` Moderate``` — Blocks SharePoint document library web folder mappings (OneDrive native sync remains unaffected).  
 
 * **Policy Name:** Disable the WebClient Service  
   **Target State:** `Enabled`  
@@ -750,11 +742,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 24: Disable Smart Multi-Homed Name Resolution
+### :paperclip: Item 24: Disable Smart Multi-Homed Name Resolution
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Streamlines DNS query routing.  
+> **System / Feature Break Risk:** ``` No Risk``` — Streamlines DNS query routing.  
 
 * **Policy Name:** Disable Smart Multi-Homed Name Resolution  
   **Target State:** `Enabled`  
@@ -776,11 +768,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 25: Protocol Hardening (LMHOSTS, SMB 3.1+, QUIC)
+### :paperclip: Item 25: Protocol Hardening (LMHOSTS, SMB 3.1+, QUIC)
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Moderate** — Disabling HTTP printing breaks legacy office network printers lacking raw TCP/IPP support.  
+> **System / Feature Break Risk:** ``` Moderate``` — Disabling HTTP printing breaks legacy office network printers lacking raw TCP/IPP support.  
 
 * **Policy Name:** Protocol Hardening (LMHOSTS, HTTP Printing, SMB 3.1+, SMB Encryption, QUIC)  
   **Target State:** `Enabled`  
@@ -802,11 +794,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 26: Legacy Component Evacuation
+### :paperclip: Item 26: Legacy Component Evacuation
 
 > [!CAUTION]  
 > **Operational Impact:**  
-> **System / Feature Break Risk: Critical** — Breaks legacy enterprise batch frameworks or older CAD/GIS macros relying on underlying VBScript or WMIC processes.  
+> **System / Feature Break Risk:** ``` Critical``` — Breaks legacy enterprise batch frameworks or older CAD/GIS macros relying on underlying VBScript or WMIC processes.  
 
 * **Policy Name:** Legacy/Deprecating Component Evacuation (PowerShell v2, WordPad, VBScript, WMIC, ISE)  
   **Target State:** `Enabled`  
@@ -827,11 +819,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 27: Unused Driver Store Cleanup Post-Install
+### :paperclip: Item 27: Unused Driver Store Cleanup Post-Install
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Whitelists major IHV drivers (Intel, AMD, NVIDIA, Microsoft, Xbox) to prevent device failure.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Whitelists major IHV drivers (Intel, AMD, NVIDIA, Microsoft, Xbox) to prevent device failure.  
 
 * **Policy Name:** Unused Driver Store Cleanup Post-Install  
   **Target State:** `Enabled`  
@@ -853,11 +845,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 28: Universal Firewall Profile Verification & Listening Alerts
+### :paperclip: Item 28: Universal Firewall Profile Verification & Listening Alerts
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Interactive notification toasts on network listener creation.  
+> **System / Feature Break Risk:** ``` No Risk``` — Interactive notification toasts on network listener creation.  
 
 * **Policy Name:** Universal Firewall Profile Verification & Listening Alerts  
   **Target State:** `Enabled`  
@@ -879,11 +871,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 29: Deactivate Secure Desktop Visual Isolation for UAC
+### :paperclip: Item 29: Deactivate Secure Desktop Visual Isolation for UAC
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Preserves mandatory security isolation architecture.  
+> **System / Feature Break Risk:** ``` No Risk``` — Preserves mandatory security isolation architecture.  
 
 * **Policy Name:** Deactivate Secure Desktop Visual Isolation for UAC Elevation prompts  
   **Target State:** `Disabled` (Secure Desktop Retained)  
@@ -905,11 +897,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 30: Configure Admin Approval Mode with Enhanced Privilege Protection
+### :paperclip: Item 30: Configure Admin Approval Mode with Enhanced Privilege Protection
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Standard UAC verification prompt friction.  
+> **System / Feature Break Risk:** ``` No Risk``` — Standard UAC verification prompt friction.  
 
 * **Policy Name:** Configure Admin Approval Mode with Enhanced Privilege Protection  
   **Target State:** `Enabled`  
@@ -932,11 +924,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 31: Proximity Loss Remote Locking Matrix (Dynamic Lock)
+### :paperclip: Item 31: Proximity Loss Remote Locking Matrix (Dynamic Lock)
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Bluetooth polling telemetry overhead.  
+> **System / Feature Break Risk:** ``` No Risk``` — Bluetooth polling telemetry overhead.  
 
 * **Policy Name:** Proximity Loss Remote Locking Matrix (Dynamic Lock via Bluetooth)  
   **Target State:** `Enabled`  
@@ -958,11 +950,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 32: Brute-Force Anti-Hammering Parameters and Lock Screen Scrubbing
+### :paperclip: Item 32: Brute-Force Anti-Hammering Parameters and Lock Screen Scrubbing
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Temporary account lockout upon consecutive incorrect PIN entries.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Temporary account lockout upon consecutive incorrect PIN entries.  
 
 * **Policy Name:** Brute-Force Anti-Hammering Parameters and Lock Screen Scrubbing  
   **Target State:** `Enabled`  
@@ -983,11 +975,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 33: Legacy Cryptography Defund Matrix
+### :paperclip: Item 33: Legacy Cryptography Defund Matrix
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Moderate** — Breaks legacy database connectors or older Visual Studio extensions relying on legacy TLS 1.0/1.1 endpoints.  
+> **System / Feature Break Risk:** ``` Moderate``` — Breaks legacy database connectors or older Visual Studio extensions relying on legacy TLS 1.0/1.1 endpoints.  
 
 * **Policy Name:** Legacy Cryptography Defund Matrix (TLS 1.0/1.1, MD5, Weak Ciphers)  
   **Target State:** `Enabled`  
@@ -1012,11 +1004,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 34: Platform Security Validation Prompt Engine & AMD Zen Silicon Alert
+### :paperclip: Item 34: Platform Security Validation Prompt Engine & AMD Zen Silicon Alert
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — One-time OOBE hardware query check.  
+> **System / Feature Break Risk:** ``` No Risk``` — One-time OOBE hardware query check.  
 
 * **Policy Name:** Platform Security Validation Prompt Engine & AMD Zen Silicon Alert  
   **Target State:** `Enabled`  
@@ -1039,11 +1031,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 35: Enable Clipboard and Drive Redirection for Remote Desktop
+### :paperclip: Item 35: Enable Clipboard and Drive Redirection for Remote Desktop
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Prevents local file/clipboard sharing inside RDP sessions.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Prevents local file/clipboard sharing inside RDP sessions.  
 
 * **Policy Name:** Enable Clipboard and Drive Redirection for Remote Desktop  
   **Target State:** `Disabled` (Anti-Forensic Profile)  
@@ -1064,11 +1056,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 36: "Turn off Microsoft Consumer Experiences" State Override
+### :paperclip: Item 36: "Turn off Microsoft Consumer Experiences" State Override
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — None.  
+> **System / Feature Break Risk:** ``` No Risk``` — None.  
 
 * **Policy Name:** "Turn off Microsoft Consumer Experiences" State Override  
   **Target State:** `Enabled`  
@@ -1090,11 +1082,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 37: Allow Elevation from Standard User Accounts
+### :paperclip: Item 37: Allow Elevation from Standard User Accounts
 
 > [!IMPORTANT]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: No Risk** — Standard administrative credential prompt friction.  
+> **System / Feature Break Risk:** ``` No Risk``` — Standard administrative credential prompt friction.  
 
 * **Policy Name:** Allow Elevation from Standard User Accounts  
   **Target State:** `Enabled`  
@@ -1116,11 +1108,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 38: Comprehensive Microsoft Defender Hardening Matrix
+### :paperclip: Item 38: Comprehensive Microsoft Defender Hardening Matrix
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Balanced archive scan depth prevents CPU exhaustion during heavy file extraction.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Balanced archive scan depth prevents CPU exhaustion during heavy file extraction.  
 
 * **Policy Name:** Comprehensive Microsoft Defender Hardening Matrix & Sandbox Isolation  
   **Target State:** `Enabled` (Modified Baseline)  
@@ -1141,11 +1133,11 @@ Resilience_Logic = Completely strips the "Switch User" asset from the secure log
 
 ---
 
-### Item 39: Commercial National Security Algorithm Suite Enforcement & Edge Isolation
+### :paperclip: Item 39: Commercial National Security Algorithm Suite Enforcement & Edge Isolation
 
 > [!WARNING]  
 > **Operational Impact:**  
-> **System/Feature Break Risk: Low Risk** — Balanced security mode prevents web rendering slowdowns in design tools like Figma.  
+> **System / Feature Break Risk:** ``` Low Risk``` — Balanced security mode prevents web rendering slowdowns in design tools like Figma.  
 
 * **Policy Name:** Commercial National Security Algorithm Suite Enforcement & Edge Rendering Isolation  
     **Target State:** `Enabled` (Modified Baseline)  
